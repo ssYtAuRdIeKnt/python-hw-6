@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Workout #{{ item.id }}{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h1>{{ item.title }}</h1>
+    <p><strong>Duration:</strong> {{ item.duration_min }} minutes</p>
+    {% if item.description %}
+      <p><strong>Description:</strong> {{ item.description }}</p>
+    {% else %}
+      <p><em>No description provided.</em></p>
+    {% endif %}
+    {% if item.archived %}
+      <p class="archived">Archived</p>
+    {% endif %}
+    <p><a href="{{ url_for('workouts_html_detail', id=item.id) }}">Permalink</a> · <a href="/workouts/html">Back to list</a></p>
+  </article>
+{% endblock %}
+
+

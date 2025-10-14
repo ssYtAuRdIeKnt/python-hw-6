@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Workouts List{% endblock %}
+
+{% block content %}
+  <h1>Workouts</h1>
+  {% if items %}
+    <ul class="list">
+      {% for item in items %}
+        <li>
+          <a href="{{ url_for('workouts_html_detail', id=item.id) }}">
+            {{ item.title }} ({{ item.duration_min }} min)
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No workouts yet. Create one via API, then refresh.</p>
+  {% endif %}
+{% endblock %}
+
+
